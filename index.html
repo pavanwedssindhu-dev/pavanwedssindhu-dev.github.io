@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Invitation</title>
+<meta name="description" content="Wedding invitation of Pavan & Sindhu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, festive, formal — an Indian wedding card that opens like temple doors.
+   IDEA: a carved mandap doorway; tap and the doors swing open onto the invitation.
+   PICTURE: the couple photo in a gold arch with a marigold toran; a gold ribbon to cut at the gate.
+   COLOUR and TYPE: kumkum red field, marigold accent, ivory text; Great Vibes names, Marcellus titles, Mulish body.
+   LAYOUT: one column like a folded card, full-width red bands, ceremonies as a list with large hanging dates. */
+:root{color-scheme:light dark;
+ --red:light-dark(#8a1131,#5c0a20);--deep:light-dark(#5e0a20,#2e0510);
+ --gold:#f2a516;--gold2:#ffd36b;--leaf:#2f7d3a;
+ --bg:light-dark(#fff8ee,#1a0a0e);--ink:light-dark(#3b0d18,#f6e7d6);--soft:light-dark(#7a4a52,#cfae9e);
+ --card:light-dark(#ffffff,#26101a);--line:light-dark(#f1d9b8,#4a2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.band{padding:clamp(40px,7vw,88px) max(5vw,18px)}
+.wrap{max-width:720px;margin:auto;text-align:center}
+.red{background:radial-gradient(ellipse at 50% 0%,#b0213f 0%,var(--red) 45%,var(--deep) 100%);color:#fff3dc}
+.red .soft{color:#f4cfa6}
+.soft{color:var(--soft)}
+
+/* opening doors */
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;cursor:pointer;perspective:1600px;background:var(--deep)}
+.door{position:absolute;top:0;bottom:0;width:50%;background:
+ repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.12) 46px 48px),
+ linear-gradient(160deg,#a81a3b,#6d0c24);transition:transform 1.6s cubic-bezier(.6,0,.2,1);border:3px solid var(--gold);box-shadow:inset 0 0 0 10px #6d0c24,inset 0 0 0 12px var(--gold)}
+.door.l{left:0;transform-origin:left}.door.r{right:0;transform-origin:right}
+#gate.open .door.l{transform:rotateY(-105deg)}#gate.open .door.r{transform:rotateY(105deg)}
+#gate.open{pointer-events:none;background:transparent;transition:background 1.2s .4s}
+.seal{position:relative;z-index:2;width:100%;text-align:center;color:#fff3dc;transition:opacity .6s .5s}
+#gate.open .seal{opacity:0}
+.knot{display:flex;align-items:center;width:100%;margin-bottom:18px}
+.rib{flex:1;height:30px;background:linear-gradient(#ffd36b,#f2a516 45%,#b8740a);box-shadow:0 4px 10px rgba(0,0,0,.35);border-block:2px solid #fff1bf;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity 1s}
+.rib.l{transform-origin:left;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%)}
+.rib.r{transform-origin:right;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12px 50%)}
+#gate.cut .rib.l{transform:translateX(-30%) rotate(-14deg) scaleX(.7);opacity:0}
+#gate.cut .rib.r{transform:translateX(30%) rotate(14deg) scaleX(.7);opacity:0}
+.seal .mono{flex:none;width:clamp(112px,32vw,150px);aspect-ratio:1;margin:0 -6px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
+ background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 55%,#b8740a);color:#6d0c24;font:clamp(40px,11vw,52px) "Great Vibes",cursive;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 6px rgba(255,255,255,.25);transition:transform .8s}
+#gate.cut .mono{transform:scale(1.12) rotate(-8deg)}
+.seal h1{font-size:clamp(26px,7vw,48px);letter-spacing:.04em;padding:0 16px}
+.tap{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:48px;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;
+ background:linear-gradient(#ffd36b,#f2a516);color:#5e0a20;font:600 16px Mulish,sans-serif;animation:glow 1.8s infinite}
+.tap svg{width:22px;height:22px}
+#gate.cut .tap{opacity:0;transition:opacity .3s}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,211,107,.7)}50%{box-shadow:0 0 0 14px rgba(255,211,107,0)}}
+.frame{position:relative;width:min(400px,86vw);margin:0 auto;aspect-ratio:1;border-radius:18px;overflow:hidden;border:6px solid var(--gold);box-shadow:0 0 0 2px #ffd36b inset,0 18px 40px rgba(0,0,0,.45),0 0 0 10px rgba(242,165,22,.18)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.frame svg{position:absolute;left:0;right:0;top:0;width:100%;height:auto}
+@media(min-width:760px){.frame{width:min(440px,60vw)}}
+
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-content:center;gap:8px;padding-top:24px}
+.arch{width:min(420px,88vw);margin:0 auto}
+.arch svg{width:100%;height:auto;display:block}
+.hero .names{font-size:clamp(52px,13vw,96px);line-height:1;margin:6px 0 0;color:var(--gold2)}
+.hero .amp{font-size:.6em;color:#fff3dc}
+.scroll-cue{margin-top:18px;font-size:14px;color:#f4cfa6}
+.scroll-cue::after{content:"";display:block;width:1px;height:38px;margin:8px auto 0;background:linear-gradient(var(--gold2),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.flourish{width:180px;height:20px;margin:18px auto;display:block;color:var(--gold)}
+.story p{font-size:17px;max-width:60ch;margin:0 auto 1em}
+.full h2{font-size:clamp(32px,6vw,46px)}
+.full .who{font-size:clamp(44px,10vw,72px);color:var(--red);line-height:1.1}
+:root[data-theme=dark] .full .who{color:var(--gold2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .who{color:var(--gold2)}}
+.parents{font-size:15px;margin:4px auto 10px;max-width:46ch}
+.who small{font:15px Mulish,sans-serif;color:var(--soft)}
+
+/* countdown */
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px);max-width:520px;margin:26px auto 0}
+.count div{border:1px solid rgba(242,165,22,.55);border-radius:14px;padding:14px 4px;background:rgba(0,0,0,.15)}
+.count b{display:block;font:clamp(30px,8vw,46px)/1 Marcellus,serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:#f4cfa6}
+.date{font-size:clamp(22px,4.5vw,30px);margin-top:10px;white-space:nowrap}
+
+/* ceremonies */
+.events{list-style:none;padding:0;margin:30px auto 0;max-width:620px;text-align:left;display:grid;gap:16px}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.ev .d{text-align:center;border-right:1px solid var(--line);padding-right:14px}
+.ev .d b{display:block;font:44px/1 Marcellus,serif;color:var(--red)}
+.ev .d span{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
+.ev h3{font-size:24px;margin-bottom:4px}
+.ev p{margin:2px 0;color:var(--soft)}
+.ev .t{color:var(--ink);font-weight:600;white-space:nowrap}
+:root[data-theme=dark] .ev .d b{color:var(--gold2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ev .d b{color:var(--gold2)}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--gold);color:#4a0818;font-weight:600;text-decoration:none;margin-top:22px;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.closing .script{font-size:clamp(40px,9vw,64px);color:var(--gold2);margin:8px 0}
+footer{font-size:13px;padding:22px;text-align:center;background:var(--deep);color:#e9bfa0}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:520px){.ev{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:16px}.ev .d b{font-size:34px}.ev h3{font-size:21px}}
+@media(max-width:600px){
+ .band{padding:44px 18px}
+ .hero{min-height:100svh;padding-top:12px}
+ .frame{width:min(380px,90vw)}
+ .story p,.ev p{font-size:16px}
+ .count div{padding:12px 2px;border-radius:12px}
+ .count span{font-size:12px}
+ .date{white-space:normal}
+ .btn{width:100%;justify-content:center}
+ .parents{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="gate" role="button" tabindex="0" aria-label="Tap to cut the ribbon and open the invitation">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="seal">
+    <div class="knot"><div class="rib l"></div><div class="mono" id="mono">P&amp;S</div><div class="rib r"></div></div>
+    <h1 id="tag">PAVAN WEDS SINDHU</h1>
+    <div style="color:#f4cfa6">Wedding invitation</div>
+    <div class="tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Tap to cut the ribbon</div>
+  </div>
+</div>
+
+<section class="band red hero">
+  <div class="wrap">
+    <div class="frame">
+      <img src="couple.jpg" alt="Pavan and Sindhu">
+      <svg viewBox="0 0 400 60" aria-hidden="true"><defs><g id="m"><circle r="7" fill="#f2a516"/><circle r="4" fill="#ff8a00"/></g><path id="leaf" d="M0 0 C6 8 6 18 0 26 C-6 18 -6 8 0 0Z" fill="#2f7d3a"/></defs><g id="toran"></g></svg>
+    </div>
+    <div class="soft" id="intro" style="margin-top:14px">Shree Chandragutti Renukambha Prasanna</div>
+    <h1 class="script names" id="names">Pavan <span class="amp">&amp;</span> Sindhu</h1>
+    <div class="scroll-cue">Scroll down</div>
+  </div>
+</section>
+
+<section class="band story">
+  <div class="wrap reveal">
+    <p class="soft" id="invoc" style="font-size:14px"></p>
+    <h2 style="font-size:clamp(30px,6vw,44px);margin-top:10px">With the blessings of</h2>
+    <svg class="flourish" viewBox="0 0 180 20"><path d="M0 10 H70 M110 10 H180" stroke="currentColor"/><path d="M90 2 L98 10 L90 18 L82 10Z" fill="currentColor"/></svg>
+    <p style="font-weight:600;font-size:18px;margin:0" id="elders"></p>
+    <p class="soft" id="eldersPlace" style="margin:2px 0 22px"></p>
+    <p style="font-family:Marcellus,serif;font-size:clamp(22px,4.5vw,28px);color:var(--gold);margin:0" id="hosts"></p>
+    <p class="soft" id="hostsPlace" style="margin:2px 0 0"></p>
+  </div>
+</section>
+
+<section class="band full" style="padding-top:0">
+  <div class="wrap reveal">
+    <div class="who script" id="p1"></div>
+    <div class="parents soft" id="p1P"></div>
+    <div class="script" style="font-size:44px;color:var(--gold)">&amp;</div>
+    <div class="who script" id="p2"></div>
+    <div class="parents soft" id="p2P"></div>
+    <p style="font-size:18px;max-width:52ch;margin:22px auto 0">We solicit your gracious presence on the auspicious occasion of the wedding of our second son. Your blessings are our greatest gift.</p>
+  </div>
+</section>
+
+<section class="band red">
+  <div class="wrap reveal">
+    <h2 style="font-size:clamp(30px,6vw,44px)">The countdown begins</h2>
+    <div class="soft" style="margin-top:14px">Save the date</div>
+    <div class="date" id="dateTxt"></div>
+    <div class="count" id="count">
+      <div><b id="cd">00</b><span>Days</span></div>
+      <div><b id="ch">00</b><span>Hours</span></div>
+      <div><b id="cm">00</b><span>Mins</span></div>
+      <div><b id="cs">00</b><span>Secs</span></div>
+    </div>
+    <div id="done" class="script" style="display:none;font-size:40px;color:var(--gold2);margin-top:20px">Just married!</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap reveal">
+    <h2 style="font-size:clamp(30px,6vw,44px)">The ceremonies</h2>
+    <svg class="flourish" viewBox="0 0 180 20"><path d="M0 10 H70 M110 10 H180" stroke="currentColor"/><path d="M90 2 L98 10 L90 18 L82 10Z" fill="currentColor"/></svg>
+    <ul class="events" id="events"></ul>
+  </div>
+</section>
+
+<section class="band red closing">
+  <div class="wrap reveal">
+    <h2 style="font-size:clamp(28px,5.5vw,40px)">Directions</h2>
+    <p class="soft" id="venue" style="margin:12px 0 0;font-size:17px"></p>
+    <a class="btn" id="map" href="#">Open in Google Maps</a>
+    <svg class="flourish" viewBox="0 0 180 20" style="margin-top:44px"><path d="M0 10 H70 M110 10 H180" stroke="currentColor"/><path d="M90 2 L98 10 L90 18 L82 10Z" fill="currentColor"/></svg>
+    <p style="font-size:18px;margin:0">Join us for the celebration of love, laughter and forever.</p>
+    <div class="script" id="sign"></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap reveal">
+    <h2 class="script" style="font-size:clamp(38px,8vw,54px);color:var(--red)">With Best Compliments</h2>
+    <svg class="flourish" viewBox="0 0 180 20"><path d="M0 10 H70 M110 10 H180" stroke="currentColor"/><path d="M90 2 L98 10 L90 18 L82 10Z" fill="currentColor"/></svg>
+    <p style="margin:0 0 14px">Late Smt. Maharudramma, Late Smt. Puttamma and Late Sri Krishanappa<br><span class="soft">&amp; Family, Isamudra, Chitradurga</span></p>
+    <p style="margin:0">Smt. Hanumakka and Late Sri H. Lakshmanappa Goud<br><span class="soft">&amp; Family, Channammanagathihalli, Challakere</span></p>
+  </div>
+</section>
+<footer>With love from the families of Pavan &amp; Sindhu · Chitradurga</footer>
+
+<script>
+{
+/* ====== EDIT YOUR DETAILS HERE ====== */
+const WEDDING = {
+  short: "PAVAN WEDS SINDHU", monogram: "P&S",
+  groom: "Pavan C.", groomDeg: "M.B.A.",
+  groomParents: "Second son of Smt. L. Sujatha & Sri K. Chandrappa, 'Sri Sainilaya', Municipal Colony, Kelagote, Chitradurga",
+  bride: "Sindhu V.", brideDeg: "M.Sc.",
+  brideParents: "Fourth daughter of Smt. Jayalakshmi & Sri T. Venkatesh, J.C.R. Extension, Chitradurga",
+  date: "2026-12-13T08:15:00+05:30",
+  dateText: "Sunday, 13th December 2026",
+  invocations: ["Om Sai", "Shree Chandragutti Renukambha Prasanna", "Shree Lakshmi Narasimha Swamy Prasanna"],
+  elders: "Late Smt. Maharudramma, Late Smt. Puttamma and Late Sri Krishanappa",
+  eldersPlace: "Isamudra, Chitradurga Taluk",
+  hosts: "Smt. L. Sujatha and Sri K. Chandrappa",
+  hostsPlace: "'Sri Sainilaya', Municipal Colony, Kelagote, Chitradurga",
+  events: [
+    { day:"12", mon:"Dec, Sat", name:"Reception", lines:[["","7:30 pm onwards"]] },
+    { day:"13", mon:"Dec, Sun", name:"Muhurtham", lines:[["","8:15 am – 9:00 am"]] },
+    { day:"13", mon:"Dec, Sun", name:"Reception after Muhurtham", lines:[["","12:05 pm onwards"]] }
+  ],
+  place: "Umapathi Kalyana Mantapa",
+  venue: "Smt Katamma Patel Veeranagappa Samudaya Bhavana (Umapathi Kalyana Mantapa), 1st Cross, V.P. Extension, Chitradurga – 577501",
+  mapQuery: "Umapathi Kalyana Mantapa V.P. Extension Chitradurga"
+};
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const first = n => n.split(" ")[0];
+
+$("tag").textContent = WEDDING.short;
+$("mono").textContent = WEDDING.monogram;
+$("names").innerHTML = esc(first(WEDDING.groom)) + ' <span class="amp">&amp;</span> ' + esc(first(WEDDING.bride));
+$("p1").innerHTML = esc(WEDDING.groom) + ' <small>' + esc(WEDDING.groomDeg) + '</small>'; $("p1P").textContent = WEDDING.groomParents;
+$("p2").innerHTML = esc(WEDDING.bride) + ' <small>' + esc(WEDDING.brideDeg) + '</small>'; $("p2P").textContent = WEDDING.brideParents;
+$("invoc").innerHTML = WEDDING.invocations.map(esc).join(' <span style="color:var(--gold)">·</span> ');
+$("elders").textContent = WEDDING.elders; $("eldersPlace").textContent = WEDDING.eldersPlace;
+$("hosts").textContent = WEDDING.hosts; $("hostsPlace").textContent = WEDDING.hostsPlace;
+$("dateTxt").textContent = WEDDING.dateText;
+$("venue").textContent = WEDDING.venue;
+$("sign").textContent = first(WEDDING.groom) + " & " + first(WEDDING.bride);
+$("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(WEDDING.mapQuery);
+document.title = "Wedding Invitation | " + first(WEDDING.groom) + " & " + first(WEDDING.bride);
+$("events").innerHTML = WEDDING.events.map(e => `
+  <li class="ev"><div class="d"><b>${esc(e.day)}</b><span>${esc(e.mon)}</span></div>
+  <div><h3>${esc(e.name)}</h3>
+  ${e.lines.map(([k,v]) => `<p>${k ? esc(k) + " · " : ""}<span class="t">${esc(v)}</span></p>`).join("")}
+  <p>${esc(WEDDING.place)}</p></div></li>`).join("");
+
+/* toran */
+const NS = "http://www.w3.org/2000/svg";
+const use = (g, href, x, y, rot, sc) => { const u = document.createElementNS(NS, "use"); u.setAttribute("href", href); u.setAttribute("transform", `translate(${x} ${y}) rotate(${rot||0}) scale(${sc||1})`); g.appendChild(u); };
+for (let i = 0; i <= 22; i++) { const t = i / 22, x = 10 + 380 * t, y = 2 + Math.sin(t * Math.PI) * 3; use($("toran"), "#leaf", x, y, Math.sin(t * 20) * 12, .6); use($("toran"), "#m", x, y, 0, .75); }
+
+/* gate */
+const gate = $("gate");
+let opened = false;
+const open = () => { if (opened) return; opened = true; gate.classList.add("cut"); setTimeout(() => gate.classList.add("open"), 900); setTimeout(() => gate.remove(), 3200); document.body.style.overflow = ""; };
+document.body.style.overflow = "hidden";
+gate.addEventListener("click", open);
+gate.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+
+/* countdown */
+const target = new Date(WEDDING.date).getTime();
+const pad = n => String(n).padStart(2, "0");
+const tick = () => {
+  let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  if (s === 0) { $("count").style.display = "none"; $("done").style.display = "block"; return; }
+  $("cd").textContent = pad(Math.floor(s / 86400)); s %= 86400;
+  $("ch").textContent = pad(Math.floor(s / 3600)); s %= 3600;
+  $("cm").textContent = pad(Math.floor(s / 60)); $("cs").textContent = pad(s % 60);
+};
+tick(); setInterval(tick, 1000);
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
